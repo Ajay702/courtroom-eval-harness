@@ -27,11 +27,11 @@ export function Headline({ report }: { report: EvalReport }) {
             <Card className="p-5">
               <div className="flex items-center justify-between">
                 <Tip content={c.help}>
-                  <span className="inline-flex cursor-help items-center gap-1.5 text-[13px] font-medium text-zinc-500">
+                  <span className="inline-flex cursor-help items-center gap-1.5 text-[15px] font-medium text-zinc-500">
                     <c.icon className="h-4 w-4 text-zinc-400" /> {c.label}
                   </span>
                 </Tip>
-                <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold tabular", better ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700")}>
+                <span className={cn("rounded-full px-2 py-0.5 text-[15px] font-semibold tabular", better ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700")}>
                   {delta >= 0 ? "+" : ""}{(delta * 100).toFixed(0)}%
                 </span>
               </div>
@@ -40,7 +40,7 @@ export function Headline({ report }: { report: EvalReport }) {
                 <ArrowRight className="h-3.5 w-3.5 self-center text-zinc-300" />
                 <span className="text-2xl font-semibold tracking-tight text-zinc-900">{c.fmt(c.b)}</span>
               </div>
-              <div className="mt-1 text-[11px] text-zinc-400">single-pass → courtroom, mean of {report.config.vendors.length} vendors</div>
+              <div className="mt-1 text-[15px] text-zinc-400">single-pass → courtroom, mean of {report.config.vendors.length} vendors</div>
             </Card>
           </motion.div>
         );
@@ -62,9 +62,9 @@ export function ComparisonTable({ report }: { report: EvalReport }) {
   const maxCost = Math.max(...report.runs.map((r) => r.metrics.usdPer100));
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-[13px]">
+      <table className="w-full text-[15px]">
         <thead>
-          <tr className="border-b border-zinc-100 text-left text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+          <tr className="border-b border-zinc-100 text-left text-[15px] font-medium uppercase tracking-wide text-zinc-400">
             <th className="py-2 pr-4 font-medium">Vendor · pipeline</th>
             <th className="py-2 pr-4 font-medium">Accuracy</th>
             <th className="w-[22%] py-2 pr-4 font-medium">False accusations</th>
@@ -81,7 +81,7 @@ export function ComparisonTable({ report }: { report: EvalReport }) {
               <tr key={`${r.vendor}-${r.mode}`} className={cn("border-b border-zinc-50 last:border-0", r.mode === "debate" && "bg-indigo-50/30")}>
                 <td className="py-2.5 pr-4">
                   <div className="font-medium text-zinc-800">{VENDORS[r.vendor].name} <span className="font-normal text-zinc-400">· {r.mode === "single" ? "single-pass" : "courtroom"}</span></div>
-                  <div className="font-mono text-[11px] text-zinc-400">{r.model}</div>
+                  <div className="font-mono text-[15px] text-zinc-400">{r.model}</div>
                 </td>
                 <td className="py-2.5 pr-4 tabular">{pct(m.accuracy)}</td>
                 <td className="py-2.5 pr-4">

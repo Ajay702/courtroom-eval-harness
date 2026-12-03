@@ -69,16 +69,16 @@ export function ExternalScorer() {
           onChange={(e) => run(e.target.value)}
           spellCheck={false}
           placeholder={'{"id":"CC-001","verdict":"authentic"}\n{"id":"CC-049","verdict":"tampered","usd":0.003}'}
-          className="h-52 w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 font-mono text-[11.5px] leading-5 text-zinc-700 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-500/10"
+          className="h-52 w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 font-mono text-[15px] leading-5 text-zinc-700 outline-none focus:border-indigo-300 focus:ring-2 focus:ring-indigo-500/10"
         />
         <div className="min-h-52">
           {err && (
-            <div className="flex h-full items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-[13px] text-rose-700">
+            <div className="flex h-full items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-[15px] text-rose-700">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {err}
             </div>
           )}
           {!err && !result && (
-            <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 p-6 text-center text-[13px] text-zinc-400">
+            <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-zinc-200 p-6 text-center text-[15px] text-zinc-400">
               <FileJson className="mb-2 h-6 w-6 text-zinc-300" />
               No export loaded. Point this at a production verdict log to get the same numbers as the benchmark above.
             </div>
@@ -95,13 +95,13 @@ export function ExternalScorer() {
                   ["Cases", `${result.m.n}`, false],
                 ].map(([l, v, bad]) => (
                   <div key={l as string} className="rounded-xl border border-zinc-100 p-3">
-                    <div className="text-[11px] text-zinc-400">{l}</div>
+                    <div className="text-[15px] text-zinc-400">{l}</div>
                     <div className={cn("text-lg font-semibold tabular", bad ? "text-rose-600" : "text-zinc-900")}>{v}</div>
                   </div>
                 ))}
               </div>
               {result.errors.length > 0 && (
-                <div className="max-h-24 overflow-auto rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[12px] text-amber-800">
+                <div className="max-h-24 overflow-auto rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[15px] text-amber-800">
                   {result.errors.slice(0, 6).map((e, i) => (
                     <div key={i}>{e.line ? `line ${e.line}: ` : ""}{e.message}</div>
                   ))}

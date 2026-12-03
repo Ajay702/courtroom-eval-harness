@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const button = cva(
-  "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 rounded-lg text-[15px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
@@ -11,7 +11,7 @@ const button = cva(
         secondary: "border border-zinc-200 bg-white text-zinc-700 shadow-sm hover:bg-zinc-50",
         ghost: "text-zinc-600 hover:bg-zinc-100",
       },
-      size: { sm: "h-8 px-3 text-[13px]", md: "h-9 px-4" },
+      size: { sm: "h-10 px-4 text-[15px]", md: "h-11 px-5 text-[16px]" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },

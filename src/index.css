@@ -5,6 +5,12 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-html { -webkit-font-smoothing: antialiased; }
-body { @apply bg-zinc-50 text-zinc-900; font-feature-settings: "cv11", "ss01"; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  @apply bg-white text-zinc-900;
+  font-size: 19px;
+  line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
+}
 .tabular { font-variant-numeric: tabular-nums; }
+section[id] { scroll-margin-top: 64px; }
